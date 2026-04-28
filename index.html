@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commerce Backbone Animation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="controls" aria-label="Animation settings">
+      <h1>Генератор анимации</h1>
+
+      <label class="control">
+        <span>Mode</span>
+        <select id="modeSelect">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+
+      <label class="control">
+        <span>Количество точек/линий: <strong id="countValue">450</strong></span>
+        <input id="countRange" type="range" min="0" max="1000" step="1" value="450" />
+      </label>
+
+      <label class="control">
+        <span>Цвет точек/линий</span>
+        <input id="accentColor" type="color" value="#6f4bff" />
+      </label>
+
+      <label class="control">
+        <span>Цвет бекграунда</span>
+        <input id="bgColor" type="color" value="#f2ebff" />
+      </label>
+
+      <button id="pauseBtn" type="button">Пауза</button>
+    </section>
+
+    <section class="canvas-wrap">
+      <canvas id="fxCanvas"></canvas>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

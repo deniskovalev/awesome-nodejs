@@ -1,0 +1,101 @@
+:root {
+  --panel-bg: rgba(255, 255, 255, 0.85);
+  --text: #1c1930;
+  --border: rgba(30, 26, 55, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+}
+
+.layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+}
+
+.controls {
+  padding: 20px;
+  border-right: 1px solid var(--border);
+  background: var(--panel-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+.controls h1 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.control input[type="range"],
+.control select,
+.control input[type="color"],
+#pauseBtn {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  padding: 8px;
+  background: #fff;
+  color: inherit;
+}
+
+#pauseBtn {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.canvas-wrap {
+  position: relative;
+  min-height: 100vh;
+}
+
+#fxCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+body.dark {
+  --panel-bg: rgba(16, 18, 30, 0.82);
+  --text: #f0edff;
+  --border: rgba(226, 224, 255, 0.24);
+}
+
+body.dark .control input[type="range"],
+body.dark .control select,
+body.dark .control input[type="color"],
+body.dark #pauseBtn {
+  background: rgba(24, 27, 46, 0.9);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .controls {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .canvas-wrap {
+    min-height: 65vh;
+  }
+}
